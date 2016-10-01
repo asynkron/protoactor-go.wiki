@@ -7,12 +7,10 @@ They also get automatic recovery by intercepting the `actor.Started` message and
 ## Spawning persistent actors
 
 ```go
-cb := couchbase_persistence.New("labb", "couchbase://localhost", 100)
+cb := couchbase_persistence.New("labb", "couchbase://localhost", 100) //snapshot every 100 events
 props := actor.
 	FromProducer(newPersistentActor).
-	WithReceivers(
-		//	actor.MessageLogging,  //<- logging receive pipeline
-		persistence.Using(cb)) //<- persistence receive pipeline
+	WithReceivers(persistence.Using(cb)) //<- persistence receive pipeline
 
 pid := actor.Spawn(props)
 ```
