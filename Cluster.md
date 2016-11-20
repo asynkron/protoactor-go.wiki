@@ -45,3 +45,27 @@ protoc -I=. -I=%GOPATH%\src --gorleans_out=. protos.proto
 ```
 
 ## Implementing
+
+When the contracts have been generated, you can start implementing your grains:
+
+```go
+package shared
+
+//a Go struct implementing the Hello interface
+type hello struct {
+}
+
+func (*hello) SayHello(r *HelloRequest) *HelloResponse {
+	return &HelloResponse{Message: "hello " + r.Name}
+}
+
+func (*hello) Add(r *AddRequest) *AddResponse {
+	return &AddResponse{Result: r.A + r.B}
+}
+
+//Register what implementation GAM should use when creating actors for a certain grain type.
+func init() {
+	//apply DI and setup logic
+	HelloFactory(func() Hello { return &hello{} })
+}
+```
