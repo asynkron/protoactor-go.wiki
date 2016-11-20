@@ -4,4 +4,37 @@
 
 ## Protobuf IDL Definition
 
+The first thing you need to do is to define your messages and grain contracts.
+You do this by using Protobuf IDL files.
+
+This is the definition from the `/examples/cluster/shared` example
+
+```proto
+syntax = "proto3";
+package shared;
+
+message HelloRequest {
+  string name = 1;
+}
+
+message HelloResponse {
+  string message = 1;
+}
+
+message AddRequest {
+  double a = 1;
+  double b = 2;
+}
+
+message AddResponse {
+  double result = 1;
+}
+
+service Hello {
+  rpc SayHello (HelloRequest) returns (HelloResponse) {} 
+  rpc Add(AddRequest) returns (AddResponse) {}
+}
+```
+
+
 ## Implementing
