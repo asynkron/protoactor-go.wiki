@@ -36,5 +36,12 @@ service Hello {
 }
 ```
 
+Once you have this, you can generate your code using protoc.
+
+**Windows**
+```text
+protoc -I=. -I=%GOPATH%\src --gogoslick_out=. protos.proto 
+protoc -I=. -I=%GOPATH%\src --gorleans_out=. protos.proto 
+```
 
 ## Implementing
