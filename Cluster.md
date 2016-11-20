@@ -63,7 +63,8 @@ func (*hello) Add(r *AddRequest) *AddResponse {
 	return &AddResponse{Result: r.A + r.B}
 }
 
-//Register what implementation GAM should use when creating actors for a certain grain type.
+//Register what implementation GAM should use when 
+//creating actors for a certain grain type.
 func init() {
 	//apply DI and setup logic
 	HelloFactory(func() Hello { return &hello{} })
